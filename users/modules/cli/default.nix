@@ -112,7 +112,7 @@
     pandoc # document conversion
     watchexec
     yt-dlp
-    neofetch
+    fastfetch
     trash-cli
     wget
     cmus

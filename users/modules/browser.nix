@@ -38,7 +38,10 @@
     defaultApplications = associations;
   };
 
+  programs.firefox.configPath = ".mozilla/firefox";
+
   programs.zen-browser = {
+    configPath = ".zen";
     enable = true;
     profiles."default" = {
       containersForce = true;

@@ -14,6 +14,7 @@
       ../modules/bluetooth.nix
     ];
 
+  hardware.graphics.enable = true; 
   hardware.opengl.enable = true;
 
   # Bootloader.
@@ -48,6 +49,8 @@
   ];
 
   environment.systemPackages = with pkgs; [
+    yt-dlp
+    mcaselector
     openjdk
     pkgs.javaPackages.compiler.temurin-bin.jre-25
   ];
