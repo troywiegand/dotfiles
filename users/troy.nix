@@ -5,8 +5,8 @@
   # or WSL) which means there shouln't be any GUI applications
 
   imports = [
-    inputs.nixvim.homeManagerModules.nixvim
-    inputs.catppuccin.homeManagerModules.catppuccin
+    inputs.nixvim.homeModules.nixvim
+    inputs.catppuccin.homeModules.catppuccin
     ./modules/cli
     ./modules/ssh.nix
   ];

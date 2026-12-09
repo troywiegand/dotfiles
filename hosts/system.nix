@@ -22,7 +22,7 @@
     tailscale.enable = true;
     mullvad-vpn = {
      enable = true;
-     package = pkgs.mullvad-vpn; # includes GUI
+     #package = pkgs.mullvad-vpn; # includes GUI
     };
     flatpak.enable = true;
   };

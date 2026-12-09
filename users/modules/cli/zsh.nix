@@ -3,7 +3,7 @@
   config = {
     programs.zsh = {
       enable = true;
-      initExtra = ''
+      initContent = ''
         # Opens a file in the default program.
         open () {
           xdg-open "$1" & &> /dev/null
