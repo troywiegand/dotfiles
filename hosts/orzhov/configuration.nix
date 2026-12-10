@@ -92,6 +92,7 @@
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.troy = {
     packages = with pkgs; [
+      javaPackages.compiler.temurin-bin.jre-25
       prismlauncher
       google-cloud-sdk
     ];

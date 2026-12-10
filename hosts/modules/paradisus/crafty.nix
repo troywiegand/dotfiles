@@ -13,7 +13,7 @@
   virtualisation.oci-containers = {
     backend = "podman";
     containers.paradisus-crafty = {
-      image       = "registry.gitlab.com/crafty-controller/crafty-4:4.10.4";
+      image       = "registry.gitlab.com/crafty-controller/crafty-4:4.10.7";
       autoStart   = true;
       ports       = [
         "${builtins.toString ports.CraftyUI}:8443"

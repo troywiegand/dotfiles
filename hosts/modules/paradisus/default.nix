@@ -30,6 +30,7 @@ in
   environment.systemPackages = [
     ## Used for testing commands
     pkgs.bore-cli
+    pkgs.mcaselector
   ];
 
   services.cron = {
