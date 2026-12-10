@@ -17,7 +17,8 @@
   };
 
   services.grafana = {
-    enable = true;
+    ## TO-DO: Needs a manual secret key as of 26.11 and I'm not super using it rn
+    enable = false;
     settings.server = {
       http_port = ports.Grafana;
       http_addr = "0.0.0.0";
