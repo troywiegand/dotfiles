@@ -9,15 +9,17 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ../system.nix
+      ../modules/paradisus
+      ../modules/services/borg.nix
 
       ../modules/bluetooth.nix
       ../modules/podman.nix
       ../modules/gaming.nix
       ../modules/printing.nix
+      ../modules/services/arr.nix
       ../modules/services/boardgameday.nix
       ../modules/services/code-server.nix
       ../modules/services/convertx.nix
-      ../modules/services/crafty.nix
       ../modules/services/dashy.nix
       ../modules/services/excalidraw.nix
       ../modules/services/home-assistant.nix
@@ -36,7 +38,7 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   # Use latest kernel.
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  # boot.kernelPackages = pkgs.linuxPackages_latest;
 
   networking.hostName = "orzhov"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -90,8 +92,23 @@
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.troy = {
     packages = with pkgs; [
+      javaPackages.compiler.temurin-bin.jre-25
       prismlauncher
+      google-cloud-sdk
     ];
+  };
+
+  #User for Home Account
+
+  sops.secrets."orzhovHomePassword" = {};
+
+  users.users.home = {
+    isNormalUser = true;
+    description = "home";
+    extraGroups = [ "networkmanager" "wheel" "docker" "podman" "mc" ];
+    shell = pkgs.zsh;
+    hashedPasswordFile = config.sops.secrets."orzhovHomePassword".path;
+ 
   };
   
   # Install firefox.
